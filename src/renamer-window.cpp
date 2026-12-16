@@ -6,12 +6,12 @@
 #include "QRegularExpression"
 #include "QTextStream"
 
-RenamerWindow::RenamerWindow(QWidget *parent) :
+RenamerWindow::RenamerWindow(bool regex, QWidget *parent) :
     QMainWindow(parent)
 {
     lstFiles = new ListWidget;
     ckbRegex = new QCheckBox(tr("Use Regex"));
-    ckbRegex->setChecked(true);
+    ckbRegex->setChecked(regex);
     layMain = new QGridLayout;
     layBtns = new QHBoxLayout;
     lblReplace = new QLabel(tr("Replace:"));
@@ -46,7 +46,7 @@ RenamerWindow::RenamerWindow(QWidget *parent) :
     centralWidget = new QWidget();
     centralWidget->setLayout(layMain);
     setCentralWidget(centralWidget);
-    setWindowTitle(tr("Multi-File Renamer - v1.4.0"));
+    setWindowTitle(tr("Renamer"));
     resize(600, 420);
 }
 
@@ -69,7 +69,7 @@ RenamerWindow::~RenamerWindow() {
 
 void RenamerWindow::replace() {
     QString pattern = txtSearch->text();
-    if (!ckbRegex->checkState())
+    if (!ckbRegex->isChecked())
         pattern = QRegularExpression::escape(pattern);
 
     QRegularExpression rxReplace(pattern);

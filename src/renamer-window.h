@@ -15,7 +15,7 @@ class RenamerWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit RenamerWindow(QWidget *parent = nullptr);
+    explicit RenamerWindow(bool regex = false, QWidget *parent = nullptr);
     ~RenamerWindow();
 
 public slots:
